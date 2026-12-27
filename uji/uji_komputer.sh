@@ -103,7 +103,7 @@ if api info | grep -q '"pty":true'; then
   cek "$(case "$k" in (*"20 70"*z2z*) echo 1 ;; esac)" "terminal PTY: ganti ukuran, dan Ctrl-C menghentikan sleep"
   # Git Bash menelan tombol pertama sesudah ganti ukuran kalau jembatannya tidak menjaga (jrg-pty.cs).
   utuh=0; for i in 1 2 3 4 5 6; do
-    api pty/ukuran -X POST -d "{\"id\":$s,\"kolom\":$((70 + i)),\"baris\":20}" >/dev/null; tulis "echo h\$((i * 111))h\\r"; tunggu "h$((i * 111))h" && utuh=$((utuh + 1))
+    api pty/ukuran -X POST -d "{\"id\":$s,\"kolom\":$((70 + i)),\"baris\":20}" >/dev/null; tulis "echo h\$(($i * 111))h\\r"; tunggu "h$((i * 111))h" && utuh=$((utuh + 1))
   done
   cek "$([ $utuh = 6 ] && echo 1)" "terminal PTY: huruf pertama sesudah ganti ukuran tidak hilang ($utuh dari 6)"
   [ $gagal = 0 ] || echo "$k" | tail -c 1500
