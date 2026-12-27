@@ -38,7 +38,44 @@ rilis ini, bukan pengganti sertifikat.
 APK-nya ditandatangani kunci rilis JRG IDE++. Sidik SHA-256 sertifikatnya, untuk dicocokkan dengan `apksigner verify --print-certs`:
 `f3cfc2fcb2876cf8bf8fdb21d1c359c6ae3c43ddfd88b754071520ff0c5d3a9c`.
 
+## Menjalankan dari sumber
+
+Pelayannya ditulis dalam JRG dan halamannya HTML, CSS, dan JavaScript tanpa pustaka luar, jadi tidak ada yang perlu dikompilasi. Butuh
+[JRG](https://github.com/Olsyren/jrg/releases/latest) 0.7.0 atau lebih baru.
+
+```sh
+git clone https://github.com/Olsyren/jrg-ide
+cd jrg-ide
+jrgm run          # lalu buka http://127.0.0.1:8080
+```
+
+Yang dijalankan begini tidak terkunci: program lain di komputer yang sama bisa memakai pelayannya. Paket di Releases memasang kuncinya sendiri.
+
+## Membangun paket
+
+Skripnya memakai mesin JRG dari sumber, jadi taruh repo ini sebagai folder `ide` di dalam sumber JRG.
+
+```sh
+git clone https://github.com/Olsyren/jrg
+git clone https://github.com/Olsyren/jrg-ide jrg/ide
+cd jrg
+cargo build --release
+sh ide/komputer/bungkus.sh       # paket untuk sistem ini, di ide/target/komputer/
+sh ide/bangun_apk.sh terminal    # APK JRG IDE++; butuh Android SDK, NDK, dan JDK
+sh ide/uji/uji.sh                # uji di Chromium headless; butuh Node.js dan curl
+```
+
+| folder | isi |
+|---|---|
+| `src/` | pelayan: berkas, penjalan kode, terminal, Git, Linux |
+| `web/` | halaman: penyunting, panel, terminal, pengaturan |
+| `komputer/`, `varian/`, `linux/` | bagian khusus komputer, Android, dan Ubuntu di Android |
+| `contoh/` | berkas contoh yang disalin saat pertama dibuka |
+| `uji/` | uji otomatis |
+
+Alasan di balik rancangannya ada di [RANCANGAN.md](RANCANGAN.md).
+
 ## Lisensi
 
 JRG IDE++ berlisensi MIT. APK Android membawa [proot](https://github.com/termux/proot) (GPL-2.0) dan talloc; versi, tambalan, dan cara
-membangunnya ada di `proot/`.
+membangunnya ada di [`linux/proot/`](linux/proot/SUMBER.md). Huruf di `web/aset/huruf/` berlisensi OFL.
